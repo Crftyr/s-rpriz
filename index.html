@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Doğum Günü Sürprizi</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Cursive', sans-serif;
+    background: url('anime-gecesi.jpg') no-repeat center center fixed;
+    background-size: cover;
+    color: white;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  /* Yıldız efekti */
+  .star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle linear infinite;
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.2; }
+  }
+
+  /* Mesajlar */
+  #birthday-section h1, #birthday-section h2, #birthday-section h3, #birthday-section h4 {
+    margin: 15px 0;
+    opacity: 0;
+    animation: fadeIn 2s forwards;
+  }
+  #birthday-section h2 { animation-delay: 2s; }
+  #birthday-section h3 { animation-delay: 4s; }
+  #birthday-section h4 { animation-delay: 6s; }
+
+  @keyframes fadeIn { to { opacity: 1; } }
+
+  /* Sürpriz butonu */
+  #surprise-btn {
+    padding: 12px 25px;
+    font-size: 22px;
+    cursor: pointer;
+    border-radius: 12px;
+    background-color: #0B3D91; /* koyu mavi */
+    color: white; /* yazı beyaz */
+    border: none;
+    margin-top: 20px;
+    transition: opacity 1s, background-color 0.3s;
+    opacity: 0;
+    position: relative;
+    z-index: 10;
+  }
+  #surprise-btn:hover { background-color: #062f65; }
+
+  /* Video ve teklif */
+  #animation-section { display: none; position: relative; height: 100vh; width: 100vw; }
+  #dream-video {
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+    display: block;
+  }
+
+  #proposal-text { 
+    display: none; 
+    font-size: 50px; 
+    color: #00008B; /* koyu mavi */
+    opacity: 0;
+    position: absolute; 
+    top: 50%; 
+    left: 50%; 
+    transform: translate(-50%, -50%);
+  }
+
+  #proposal-buttons { 
+    display: none; 
+    position: absolute; 
+    top: 70%; 
+    left: 50%; 
+    transform: translateX(-50%);
+  }
+  #proposal-buttons button {
+    padding: 10px 25px;
+    font-size: 24px;
+    margin: 10px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+  #yes-btn { background-color: #4CAF50; color: white; }
+  #yes-btn:hover { background-color: #45a049; }
+  #no-btn { background-color: #f44336; color: white; }
+  #no-btn:hover { background-color: #da190b; }
+
+</style>
+</head>
+<body>
+
+<div id="birthday-section">
+  <h1>Merhaba Elifful</h1>
+  <h2>Doğum Günün Kutlu Olsun</h2>
+  <h3>İyi ki Doğdun</h3>
+  <h4>Sana özel bir sürprizim daha var</h4>
+  <button id="surprise-btn">Tıkla ve sürprizi gör</button>
+</div>
+
+<div id="animation-section">
+  <video id="dream-video" playsinline controls>
+    <source src="video.mp4" type="video/mp4">
+    Tarayıcınız video etiketini desteklemiyor.
+  </video>
+  <h1 id="proposal-text">Benimle sevgili olur musun? 💍</h1>
+  <div id="proposal-buttons">
+    <button id="yes-btn">Evet</button>
+    <button id="no-btn">Hayır</button>
+  </div>
+</div>
+
+<script>
+  const btn = document.getElementById('surprise-btn');
+  const birthdaySection = document.getElementById('birthday-section');
+  const animationSection = document.getElementById('animation-section');
+  const video = document.getElementById('dream-video');
+  const proposalText = document.getElementById('proposal-text');
+  const proposalButtons = document.getElementById('proposal-buttons');
+
+  // Yıldızları ekle
+  for(let i=0;i<80;i++){
+    const star = document.createElement('div');
+    star.classList.add('star');
+    star.style.left = Math.random()*100 + 'vw';
+    star.style.top = Math.random()*100 + 'vh';
+    star.style.animationDuration = (Math.random()*3 + 2) + 's';
+    document.body.appendChild(star);
+  }
+
+  // Sürpriz butonunu göster
+  setTimeout(() => { btn.style.opacity = 1; }, 8000);
+
+  // Butona tıklayınca animasyonu başlat
+  btn.addEventListener('click', () => {
+    birthdaySection.style.display = 'none';
+    animationSection.style.display = 'block';
+    video.play().catch(() => {
+      alert("Videoyu başlatmak için lütfen videoya tıklayın.");
+    });
+  });
+
+  // Video bittiğinde teklif ve butonları göster
+  video.addEventListener('ended', () => {
+    proposalText.style.display = 'block';
+    proposalButtons.style.display = 'block';
+    let opacity = 0;
+    const fadeIn = setInterval(() => {
+      if(opacity >= 1) clearInterval(fadeIn);
+      opacity += 0.02;
+      proposalText.style.opacity = opacity;
+    }, 50);
+  });
+
+  // Buton tıklamaları
+  document.getElementById('yes-btn').addEventListener('click', () => {
+    alert("Evet seçildi ❤️");
+    proposalButtons.style.display = 'none';
+  });
+  document.getElementById('no-btn').addEventListener('click', () => {
+    alert("Hayır seçildi 😔");
+    proposalButtons.style.display = 'none';
+  });
+</script>
+</body>
+</html>
